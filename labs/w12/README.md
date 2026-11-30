@@ -37,7 +37,7 @@ The overview shows how ICC2 uses standard-cell libraries, technology data, and a
   <img src="./images/week12_slide_07.png" alt="Week 12 slide 7 on New Data Model files" width="61%">
 </p>
 
-The Synopsys New Data Model (NDM) reference library supplies the standard-cell timing models, dimensions, and pin geometry that ICC2 uses during physical design. In this lab, `bash run.sh` launches Synopsys Library Manager before floorplanning. The [build script](tcl/0_build_reference_library.tcl) creates a workspace with the T18 technology file `tsmc18_CIC.tf`, reads timing and logical cell data from `typical.db`, and reads physical cell data from `tsmc18_6lm_cic.lef`. Library Manager validates the workspace with `check_workspace` and writes the NDM with `commit_workspace`. The runner publishes the library to [input/t18_typical.dnm/](input/t18_typical.dnm/) and keeps build diagnostics in `output/0_build_reference_library/`.
+The Synopsys New Data Model (NDM) reference library supplies the standard-cell timing models, dimensions, and pin geometry that ICC2 uses during physical design. In this lab, `bash run.sh` launches Synopsys Library Manager before floorplanning. The [build script](tcl/0_build_reference_library.tcl) creates a workspace with the T18 technology file `tsmc18_CIC.tf`, reads timing and logical cell data from `typical.db`, and reads physical cell data from `tsmc18_6lm_cic.lef`. Library Manager validates the workspace with `check_workspace` and writes the NDM with `commit_workspace`. The runner publishes the library to the local `input/t18_typical.dnm/` directory and keeps build diagnostics in `output/0_build_reference_library/`.
 
 ### 3.2 Netlist
 
@@ -96,7 +96,7 @@ The tables follow the operations in execution order. In the logs, `W12_BEGIN` an
 
 ### 5.1 Reference Library Build
 
-Inspect [Build Log](output/0_build_reference_library/icc2.log) · [Workspace Diagnostics](output/0_build_reference_library/check_workspace.ems)
+Inspect [Build Log](output/0_build_reference_library/icc2.log). To regenerate the local workspace diagnostics at `output/0_build_reference_library/check_workspace.ems`, run `bash run.sh` from the Week 12 directory.
 
 | Build Stage | Important Commands or Operations | Result |
 | --- | --- | --- |
